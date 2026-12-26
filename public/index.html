@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Mountain Proxy — a secure browser for approved websites.">
+  <title>Mountain Proxy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Mountain Proxy home">
+        <span class="brand-mark">M</span><span>mountain<span class="brand-light">proxy</span></span>
+      </a>
+      <button class="side-action active" data-view="browser"><span>⌕</span> Browser</button>
+      <button class="side-action" data-view="bookmarks"><span>☆</span> Bookmarks</button>
+      <button class="side-action" data-view="history"><span>◷</span> History</button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-action" data-view="settings"><span>⚙</span> Settings</button>
+      <button class="side-action" data-view="admin"><span>▦</span> Admin panel</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>Mountain Proxy</strong><small>Secure browsing workspace</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Browser</strong></div>
+        <div class="top-actions"><span class="secure-label"><i></i> Protected session</span><button class="avatar" id="adminShortcut" title="Admin panel">M</button></div>
+      </header>
+
+      <section class="view active" id="view-browser">
+        <div class="hero">
+          <div class="eyebrow"><span></span> YOUR PRIVATE WORKSPACE</div>
+          <h1>Browse beyond<br><span>the ordinary.</span></h1>
+          <p>A clean, focused browser for websites approved by your Mountain Proxy administrator.</p>
+        </div>
+        <div class="browser-card">
+          <div class="tab-strip" id="tabs"></div>
+          <form class="address-form" id="addressForm">
+            <span class="lock-icon">⌑</span>
+            <input id="addressInput" autocomplete="url" placeholder="Search or enter an approved website URL…" aria-label="Search or enter URL">
+            <button type="submit" class="go-button">Go <span>↗</span></button>
+          </form>
+          <div class="browser-tools">
+            <button class="tool-button" id="backButton" title="Back">←</button>
+            <button class="tool-button" id="forwardButton" title="Forward">→</button>
+            <button class="tool-button" id="reloadButton" title="Reload">↻</button>
+            <span class="tool-spacer"></span>
+            <button class="tool-button" id="bookmarkButton" title="Bookmark this page">☆</button>
+            <button class="tool-button" id="newTabButton" title="New tab">＋</button>
+          </div>
+          <div class="frame-wrap" id="frameWrap">
+            <div class="welcome" id="welcome">
+              <div class="mountain-art"><span>⌁</span></div>
+              <h2>Where would you like to go?</h2>
+              <p>Enter an approved URL above, or search the web.</p>
+              <div class="quick-links">
+                <button data-url="https://developer.mozilla.org"> <b>MDN</b><span>Web documentation</span><i>↗</i></button>
+                <button data-url="https://example.com"><b>Example</b><span>Sample website</span><i>↗</i></button>
+              </div>
+              <div class="allow-note">Only administrator-approved domains can be opened.</div>
+            </div>
+            <div class="loading" id="loading"><span class="spinner"></span> Connecting securely…</div>
+            <iframe id="browserFrame" title="Mountain Proxy browsing area" sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+            <div class="error-panel" id="errorPanel" hidden></div>
+          </div>
+          <div class="browser-footer"><span id="currentAddress">Ready for a new destination</span><span>Mountain Proxy <b>•</b> HTTPS</span></div>
+        </div>
+        <div class="bottom-note"><span>✦</span> Your bookmarks and history are stored locally on this device.</div>
+      </section>
+
+      <section class="view" id="view-bookmarks">
+        <div class="page-heading"><div class="eyebrow">YOUR SAVED PAGES</div><h1>Bookmarks</h1><p>Keep your favourite approved websites close.</p></div>
+        <div class="list-card" id="bookmarkList"></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="page-heading"><div class="eyebrow">RECENT DESTINATIONS</div><h1>Browsing history</h1><p>Your recent pages on this device.</p></div>
+        <div class="list-card" id="historyList"></div>
+        <button class="danger-link" id="clearHistory">Clear browsing history</button>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p>Adjust your Mountain Proxy experience.</p></div>
+        <div class="settings-card">
+          <div class="setting-row"><div><strong>Appearance</strong><p>Choose the look of your workspace.</p></div><select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System default</option></select></div>
+          <div class="setting-row"><div><strong>Search provider</strong><p>Search queries are sent to this provider through the proxy.</p></div><select id="searchSelect"><option value="duck">DuckDuckGo</option><option value="google">Google</option></select></div>
+          <div class="setting-row"><div><strong>Confirm before clearing history</strong><p>Ask before removing local browsing history.</p></div><input type="checkbox" id="confirmClear" checked></div>
+          <div class="setting-row"><div><strong>Local data</strong><p>Bookmarks, history and tabs stay in this browser.</p></div><button class="outline-button" id="clearLocal">Clear local data</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-admin">
+        <div class="page-heading"><div class="eyebrow">SERVER MANAGEMENT</div><h1>Admin panel</h1><p>Manage which exact hostnames Mountain Proxy is allowed to access.</p></div>
+        <div class="admin-login settings-card" id="adminLogin">
+          <h3>Administrator sign in</h3><p>Enter the server-side admin password configured in Cloudflare Workers.</p>
+          <form id="adminLoginForm"><input type="password" id="adminPassword" placeholder="Admin password" required><button class="primary-button" type="submit">Sign in</button></form>
+          <div class="form-message" id="adminMessage"></div>
+        </div>
+        <div class="settings-card admin-content" id="adminContent" hidden>
+          <div class="admin-stats"><div><span>APPROVED HOSTS</span><strong id="hostCount">0</strong></div><div><span>STORAGE</span><strong id="storageMode">—</strong></div><div><span>PROXY STATUS</span><strong class="green">Operational</strong></div></div>
+          <h3>Approved domains</h3><p class="muted">Enter one exact hostname per line. Do not include protocols, paths or wildcard domains.</p>
+          <textarea id="hostEditor" rows="8" spellcheck="false"></textarea>
+          <div class="admin-actions"><button class="outline-button" id="adminLogout">Sign out</button><button class="primary-button" id="saveHosts">Save allowlist</button></div>
+          <div class="form-message" id="saveMessage"></div>
+        </div>
+        <div class="security-callout"><b>Security boundary</b><p>Only add domains you own or are authorised to access. The server rejects unapproved destinations and checks redirects against this list.</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
