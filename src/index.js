@@ -41,7 +41,7 @@ function authorised(request, env) {
 function proxyUrl(raw, base) {
   try {
     const url = new URL(raw, base);
-    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (url.protocol !== "https:") return null;
     if (url.username || url.password) return null;
     if (url.port && url.port !== "80" && url.port !== "443") return null;
     const host = normaliseHost(url.hostname);
