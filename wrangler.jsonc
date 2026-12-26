@@ -15,6 +15,6 @@
     }
   ],
   "vars": {
-    "ALLOWED_HOSTS": "developer.mozilla.org,html.duckduckgo.com,example.com"
+    "ALLOWED_HOSTS": "developer.mozilla.org,html.duckduckgo.com,www.google.com,example.com"
   }
 }
